@@ -83,7 +83,7 @@ const MatheusGadelha = "Matheus Gadelha".link("http://mgadelha.me/");
 const MatthiasNiessner = "Matthias Niessner".link("http://www.niessnerlab.org/members/matthias_niessner/profile.html");
 const MichaelWakeham = "Michael Wakeham".link("https://mikewakeham.github.io/");
 const MichaelZollhoefer = "Michael Zollhoefer".link("https://zollhoefer.com/");
-const MichalStary = "Michal Stary".link("https://michal-stary.github.io/");
+const MichalStary = "Michal Starý".link("https://michal-stary.github.io/");
 const MiriZilka = "Miri Zilka".link("https://www.eng.cam.ac.uk/profiles/mz477");
 const MohamedElgharib = "Mohamed Elgharib".link("https://people.mpi-inf.mpg.de/~elgharib/");
 const MohitMendiratta = "Mohit Mendiratta".link("http://people.mpi-inf.mpg.de/~mmendira/");
@@ -269,6 +269,14 @@ module.exports = {
             data: ["project page".link("https://pano3d-video.github.io/"), "paper".link("https://arxiv.org/abs/2610.25395"), "code".link("https://github.com/mikewakeham/pano3d-video")].join(" / ")
         },
         {
+            title: "Efficient Camera-Controlled Video Generation of Static Scenes via Sparse Diffusion and 3D Rendering",
+            selected: true,
+            teaser: "projects/srender/videos/teaser.mp4",
+            authors: authorList([JieyingChen, JeffreyHu, JoanLasenby, AyushTewari]),
+            conference: ThreeDV + " 2027",
+            data: ["project page".link("projects/srender/"), "paper".link("https://arxiv.org/abs/2601.09697")].join(" / ")
+        },
+        {
             title: "K2V: Generative Keyframing for Physically Plausible Video Generation",
             selected: true,
             teaser: "assets/k2v.mp4",
@@ -292,12 +300,12 @@ module.exports = {
             data: ["project page".link("https://jefequien.github.io/S2PD/"), "paper".link("https://arxiv.org/abs/2610.06847"), "code".link("https://github.com/jefequien/S2PD")].join(" / ")
         },
         {
-            title: "Understanding Multi-view Transformers",
+            title: "Understanding Multi-View Transformers",
             selected: true,
-            teaser: "assets/understanding25_2.png",
+            teaser: "assets/understanding_mvt.jpg",
             authors: authorListEqual([JulienGaubil, MichalStary, LouisMartinez, AndreasGeiger, MaksOvsjanikov, AyushTewari, VincentSitzmann], 2, 3, false),
             conference: NEURIPS + " 2026",
-            data: ["paper", "code"].map(label => `<span role="link" aria-disabled="true" title="Coming soon">${label}</span>`).join(" / ")
+            data: ["project page".link("https://jgaubil.com/research/understanding-mvt/"), "paper".link("https://arxiv.org/abs/2510.24907"), "code".link("https://github.com/JulienGaubil/und3rstand")].join(" / ")
         },
         {
             title: "UGG: Unified Generative Geometry Model",
@@ -328,14 +336,6 @@ module.exports = {
             authors: authorList([LinjieLyu,AyushTewari,JianchunChen,ThomasLeimkuehler,ChristianTheobalt]),
             conference: SIGGRAPH + " 2026",
             data: ["project page".link("https://vcai.mpi-inf.mpg.de/projects/SAD-GS/"), "paper".link("https://arxiv.org/abs/2604.28016"), "code".link("https://github.com/LinjieLyu/SADGS")].join(" / ")
-        },
-        {
-            title: "Efficient Camera-Controlled Video Generation of Static Scenes via Sparse Diffusion and 3D Rendering",
-            selected: true,
-            teaser: "projects/srender/videos/teaser.mp4",
-            authors: authorList([JieyingChen, JeffreyHu, JoanLasenby, AyushTewari]),
-            conference: "arXiv 2026",
-            data: ["project page".link("projects/srender/"), "paper".link("https://arxiv.org/abs/2601.09697")].join(" / ")
         },
         {
             title: "3D-Belief: Embodied Belief Inference via Generative 3D World Modeling",
