@@ -262,19 +262,19 @@ module.exports = {
     ],
     publications: [
         {
-            title: "A 3D-Driven Framework for Moving-Camera Perspective-to-360° Video Generation",
-            teaser: "assets/pano3d.mp4",
-            authors: authorList([MichaelWakeham, MrinmoyKumarDas, WenqiWang, AyushTewari, BoqingGong, DeeptiGhadiyaram]),
-            conference: WACV + " 2027",
-            data: ["project page".link("https://pano3d-video.github.io/"), "paper".link("https://arxiv.org/abs/2610.25395"), "code".link("https://github.com/mikewakeham/pano3d-video")].join(" / ")
-        },
-        {
             title: "Efficient Camera-Controlled Video Generation of Static Scenes via Sparse Diffusion and 3D Rendering",
             selected: true,
             teaser: "projects/srender/videos/teaser.mp4",
             authors: authorList([JieyingChen, JeffreyHu, JoanLasenby, AyushTewari]),
             conference: ThreeDV + " 2027",
             data: ["project page".link("projects/srender/"), "paper".link("https://arxiv.org/abs/2601.09697")].join(" / ")
+        },
+        {
+            title: "A 3D-Driven Framework for Moving-Camera Perspective-to-360° Video Generation",
+            teaser: "assets/pano3d.mp4",
+            authors: authorList([MichaelWakeham, MrinmoyKumarDas, WenqiWang, AyushTewari, BoqingGong, DeeptiGhadiyaram]),
+            conference: WACV + " 2027",
+            data: ["project page".link("https://pano3d-video.github.io/"), "paper".link("https://arxiv.org/abs/2610.25395"), "code".link("https://github.com/mikewakeham/pano3d-video")].join(" / ")
         },
         {
             title: "K2V: Generative Keyframing for Physically Plausible Video Generation",
@@ -288,8 +288,8 @@ module.exports = {
             title: "Infer3D: Inverse Generative Modeling Enables Robust 3D Reconstruction",
             teaser: "assets/infer3d.mp4",
             authors: authorListEqualEnd([AmaniKiruga, MarkHamilton, JoshTenenbaum, WilliamTFreeman, VincentSitzmann, YilunDu, AyushTewari], 2),
-            conference: "Preprint 2026",
-            data: ["project page".link("https://amanikiruga.github.io/infer3d-site/"), "paper".link("https://amanikiruga.github.io/infer3d-site/infer3d_preprint.pdf")].join(" / ")
+            conference: "arXiv 2026",
+            data: ["project page".link("https://amanikiruga.github.io/infer3d-site/"), "paper".link("https://arxiv.org/abs/2611.25061"), "code".link("https://github.com/amanikiruga/infer3d")].join(" / ")
         },
         {
             title: "S2PD: Serial-to-Parallel Diffusion for Physically and Logically Consistent Video Generation",
