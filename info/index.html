@@ -844,22 +844,51 @@
                 video.load();
             };
 
-            if ('IntersectionObserver' in window) {
-                const videoObserver = new IntersectionObserver((entries) => {
-                    entries.forEach(({ target, isIntersecting }) => {
-                        if (isIntersecting) {
-                            loadVideo(target);
-                            target.play().catch(() => {});
-                        } else {
-                            target.pause();
+            // Play teasers that are on (or near) screen and pause the rest.
+            // Checked on scroll/resize rather than with IntersectionObserver,
+            // which misfires in Safari with the page-level zoom.
+            const margin = 300;
+            const updateVideos = () => {
+                const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+                const viewHeight = window.innerHeight / Math.min(zoom, 1);
+                publicationVideos.forEach(video => {
+                    if (!video.offsetParent) {          // inside a hidden section
+                        if (!video.paused) video.pause();
+                        return;
+                    }
+                    const rect = video.getBoundingClientRect();
+                    const near = rect.bottom > -margin && rect.top < viewHeight + margin;
+                    if (near) {
+                        loadVideo(video);
+                        if (video.paused) {
+                            video.muted = true;
+                            const playing = video.play();
+                            if (playing && playing.catch) playing.catch(() => { blocked = true; });
                         }
-                    });
-                }, { rootMargin: '200px 0px', threshold: 0.05 });
-
-                publicationVideos.forEach(video => videoObserver.observe(video));
-            } else {
-                publicationVideos.forEach(video => loadVideo(video));
-            }
+                    } else if (!video.paused) {
+                        video.pause();
+                    }
+                });
+            };
+            // If the browser refuses to autoplay (e.g. Safari in Low Power Mode),
+            // start the teasers on the visitor's first click, tap or key press.
+            let blocked = false;
+            const retryAfterGesture = () => { if (blocked) { blocked = false; updateVideos(); } };
+            ['click', 'touchend', 'keydown'].forEach(type =>
+                document.addEventListener(type, retryAfterGesture, { capture: true }));
+            let scheduled = false;
+            const scheduleUpdate = () => {
+                if (scheduled) return;
+                scheduled = true;
+                requestAnimationFrame(() => { scheduled = false; updateVideos(); });
+            };
+            window.updatePublicationVideos = scheduleUpdate;
+            window.addEventListener('scroll', scheduleUpdate, { passive: true });
+            window.addEventListener('resize', scheduleUpdate);
+            window.addEventListener('load', scheduleUpdate);
+            document.addEventListener('visibilitychange', scheduleUpdate);
+            publicationVideos.forEach(video => video.addEventListener('canplay', scheduleUpdate));
+            updateVideos();
         });
     </script>
 </body>
