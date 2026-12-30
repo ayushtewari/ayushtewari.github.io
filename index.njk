@@ -28,7 +28,7 @@
 {% endmacro %}
     <section class="profile-header">
         <figure class="profile-photo">
-            <img src="assets/ayush-tewari.jpg" width="1500" height="1000" alt="A photo of Ayush Tewari"/>
+            <img src="assets/ayush-tewari-680.jpg" width="680" height="453" alt="A photo of Ayush Tewari"/>
         </figure>
         <div class="profile-summary">
             <h1>Ayush Tewari</h1>
@@ -110,6 +110,7 @@
                 all.hidden = !open;
                 button.setAttribute('aria-expanded', String(open));
                 button.innerHTML = open ? 'Hide all publications &uarr;' : 'Show all publications &rarr;';
+                if (window.updatePublicationVideos) window.updatePublicationVideos();
             }
             button.addEventListener('click', function () { setOpen(all.hidden); });
             // Links to #all-publications (e.g. "Publications" in the header) open the full list first

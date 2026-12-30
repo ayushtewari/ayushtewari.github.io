@@ -56,7 +56,7 @@ const JasonSaragih = "Jason Saragih".link("http://jsaragih.org/Home_Page.html");
 const JeffreyHu = "Jeffrey Hu".link("https://jefequien.github.io/");
 const JianchunChen = "Jianchun Chen".link("https://people.mpi-inf.mpg.de/~jchen/");
 const JianwenXie = "Jianwen Xie".link("https://www.stat.ucla.edu/~jxie/");
-const JieyingChen = "Jieying Chen".link("https://www.linkedin.com/in/jieying-chen-5bb4381a1/");
+const JieyingChen = "Jieying Chen".link("https://jieying-chen.github.io/");
 const JienengChen = "Jieneng Chen".link("https://beckschen.github.io/");
 const JoanLasenby = "Joan Lasenby".link("https://www.eng.cam.ac.uk/profiles/jl221");
 const JoshTenenbaum = "Joshua B. Tenenbaum".link("http://web.mit.edu/cocosci/josh.html");
@@ -158,6 +158,7 @@ const ZehanZheng = "Zehan Zheng".link("https://dyfcalid.github.io/");
 const ZehaoWen = "Zehao Wen".link("https://zehaowen.com/");
 const ZheyuanZhang = "Zheyuan Zhang".link("https://zheyuanzhang.me/");
 const ZhiyiLi = "Zhiyi Li".link("https://sky-lzy.github.io/");
+const ZiyangFu = "Ziyang Fu".link("https://people.mpi-inf.mpg.de/~ziyangfu/");
 const etal = "et. al"
 
 /////Conferences
@@ -238,36 +239,44 @@ module.exports = {
         {
             name: "Felix O'Mahony",
             // role: "with Roberto Cipolla",
-            photo: "assets/students/felix_omahony.jpeg",
+            photo: "assets/students/felix_omahony_small.jpg",
             url: "https://felixomahony.github.io/"
         },
         {
             name: "Jieying Chen",
             // role: "with Joan Lasenby",
             photo: "assets/students/jieying_chen.jpg",
-            url: "https://www.linkedin.com/in/jieying-chen-5bb4381a1/"
+            url: "https://jieying-chen.github.io/"
         },
         {
             name: "Jeffrey Hu",
             // role: "",
-            photo: "assets/students/jeffrey_hu.jpg",
+            photo: "assets/students/jeffrey_hu_small.jpg",
             url: "https://jefequien.github.io/"
         },
         {
             name: "Ziyang Fu",
             // role: "at MPI with Christian Theobalt",
-            photo: "assets/students/ziyang_fu.jpeg",
+            photo: "assets/students/ziyang_fu_small.jpg",
             url: "https://people.mpi-inf.mpg.de/~ziyangfu/"
         }
     ],
     publications: [
+        {
+            title: "Native-HDR Relighting with Pixel-Space Flow Models",
+            selected: true,
+            teaser: "assets/hdr_relight.mp4",
+            authors: authorListEqualEnd([ZiyangFu, ThomasLeimkuehler, AyushTewari, ChristianTheobalt], 2),
+            conference: ICLR + " 2027",
+            data: ["project page", "paper", "code"].map(label => `<span role="link" aria-disabled="true" title="Coming soon">${label}</span>`).join(" / ")
+        },
         {
             title: "Efficient Camera-Controlled Video Generation of Static Scenes via Sparse Diffusion and 3D Rendering",
             selected: true,
             teaser: "projects/srender/videos/teaser.mp4",
             authors: authorList([JieyingChen, JeffreyHu, JoanLasenby, AyushTewari]),
             conference: ThreeDV + " 2027",
-            data: ["project page".link("projects/srender/"), "paper".link("https://arxiv.org/abs/2601.09697")].join(" / ")
+            data: ["project page".link("https://jieying-chen.github.io/Projects/srender/"), "paper".link("https://arxiv.org/abs/2601.09697")].join(" / ")
         },
         {
             title: "A 3D-Driven Framework for Moving-Camera Perspective-to-360° Video Generation",
